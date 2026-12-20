@@ -443,8 +443,8 @@ function MapPickerModal({
           className: 'custom-pin-marker',
           html: `
             <div style="transform: translate(-50%, -100%); position: relative;">
-              <div style="width: 38px; height: 38px; background: #e8a756; border: 3px solid #0c0a09; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
-                <div style="width: 14px; height: 14px; background: #0c0a09; border-radius: 50%;"></div>
+              <div style="width: 38px; height: 38px; background: #e8a756; border: 3px solid #2a1c12; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
+                <div style="width: 14px; height: 14px; background: #2a1c12; border-radius: 50%;"></div>
               </div>
               <div style="width: 16px; height: 6px; background: rgba(0,0,0,0.3); border-radius: 50%; margin: 3px auto 0; filter: blur(1px);"></div>
             </div>
@@ -508,19 +508,19 @@ function MapPickerModal({
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-slide-down">
-      <div className="bg-[#14110f] border border-[#e8a756]/30 rounded-3xl w-full max-w-2xl h-[90vh] max-h-[720px] flex flex-col overflow-hidden shadow-2xl relative">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-[#2a1c12]/55 backdrop-blur-md animate-slide-down">
+      <div className="bg-[#f6efe3] border border-[#e8a756]/30 rounded-3xl w-full max-w-2xl h-[90vh] max-h-[720px] flex flex-col overflow-hidden shadow-2xl relative">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between bg-[#191512]">
+        <div className="p-4 sm:p-5 border-b border-[#2a1c12]/12 flex items-center justify-between bg-[#fffaf1]">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#e8a756]/20 text-[#e8a756] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-[#e8a756]/20 text-[#9a4a1e] flex items-center justify-center">
               <Icon name="mapPin" className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-white">
+              <h3 className="text-base font-extrabold text-[#2a1c12]">
                 Tandai Titik Pengantaran
               </h3>
-              <p className="text-[11px] text-[#a6998b]">
+              <p className="text-[11px] text-[#75624f]">
                 Klik atau geser pin ke posisi meja / gedung / rumah Anda
               </p>
             </div>
@@ -528,22 +528,22 @@ function MapPickerModal({
 
           <button
             onClick={handleClose}
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-full bg-[#2a1c12]/5 hover:bg-[#2a1c12]/15 text-[#2a1c12] flex items-center justify-center transition-colors"
           >
             <Icon name="x" className="w-4 h-4" />
           </button>
         </div>
 
         {/* Search & GPS Tool Bar */}
-        <div className="p-3 bg-[#171412] border-b border-white/5 flex flex-col sm:flex-row gap-2 relative z-20">
+        <div className="p-3 bg-[#fffaf1] border-b border-[#2a1c12]/8 flex flex-col sm:flex-row gap-2 relative z-20">
           <form onSubmit={handleSearch} className="relative flex-1">
-            <Icon name="search" className="w-4 h-4 text-[#a6998b] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Icon name="search" className="w-4 h-4 text-[#75624f] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Cari gedung, jalan, atau area..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#0c0a09] border border-white/15 focus:border-[#e8a756] rounded-xl pl-9 pr-16 py-2 text-xs text-white placeholder-[#685e54] focus:outline-none"
+              className="w-full bg-[#fffaf1] border border-[#2a1c12]/20 focus:border-[#e8a756] rounded-xl pl-9 pr-16 py-2 text-xs text-[#2a1c12] placeholder-[#8c7b69] focus:outline-none"
             />
             <button
               type="submit"
@@ -558,7 +558,7 @@ function MapPickerModal({
             type="button"
             onClick={handleUseCurrentLocation}
             disabled={isGpsLoading}
-            className="bg-[#251f1a] hover:bg-[#2f2721] border border-[#e8a756]/30 text-[#e8a756] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+            className="bg-[#efe4d0] hover:bg-[#e6d8bf] border border-[#e8a756]/30 text-[#9a4a1e] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
           >
             <Icon name="navigation" className="w-3.5 h-3.5" />
             <span>{isGpsLoading ? 'Mendeteksi...' : '🎯 Lokasi GPS Saya'}</span>
@@ -566,15 +566,15 @@ function MapPickerModal({
 
           {/* Autocomplete Search Dropdown */}
           {searchResults.length > 0 && (
-            <div className="absolute top-full left-3 right-3 sm:right-36 mt-1 bg-[#1c1815] border border-[#e8a756]/40 rounded-xl shadow-2xl overflow-hidden z-30 max-h-48 overflow-y-auto">
+            <div className="absolute top-full left-3 right-3 sm:right-36 mt-1 bg-[#fffaf1] border border-[#e8a756]/40 rounded-xl shadow-2xl overflow-hidden z-30 max-h-48 overflow-y-auto">
               {searchResults.map((item, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => selectSearchResult(item)}
-                  className="w-full p-2.5 text-left text-xs text-[#d6ccbf] hover:text-white hover:bg-[#25201c] border-b border-white/5 last:border-b-0 flex items-start gap-2 transition-colors"
+                  className="w-full p-2.5 text-left text-xs text-[#4a3b2e] hover:text-[#2a1c12] hover:bg-[#efe4d0] border-b border-[#2a1c12]/8 last:border-b-0 flex items-start gap-2 transition-colors"
                 >
-                  <Icon name="mapPin" className="w-3.5 h-3.5 text-[#e8a756] shrink-0 mt-0.5" />
+                  <Icon name="mapPin" className="w-3.5 h-3.5 text-[#9a4a1e] shrink-0 mt-0.5" />
                   <span className="line-clamp-2">{item.display_name}</span>
                 </button>
               ))}
@@ -583,28 +583,28 @@ function MapPickerModal({
         </div>
 
         {/* Map Container */}
-        <div className="flex-1 w-full relative z-10 bg-[#0c0a09]">
+        <div className="flex-1 w-full relative z-10 bg-[#fffaf1]">
           <div ref={mapContainerRef} className="w-full h-full" />
         </div>
 
         {/* Bottom Location Confirmation Box */}
-        <div className="p-4 bg-[#191512] border-t border-white/10 space-y-3 relative z-20">
+        <div className="p-4 bg-[#fffaf1] border-t border-[#2a1c12]/12 space-y-3 relative z-20">
           <div className="flex items-start gap-3">
-            <div className="w-7 h-7 rounded-lg bg-[#e8a756]/20 text-[#e8a756] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-7 h-7 rounded-lg bg-[#e8a756]/20 text-[#9a4a1e] flex items-center justify-center shrink-0 mt-0.5">
               <Icon name="mapPin" className="w-4 h-4" />
             </div>
             <div className="flex-1 min-w-0">
-              <span className="text-[10px] text-[#e8a756] uppercase font-bold tracking-wider block">
+              <span className="text-[10px] text-[#9a4a1e] uppercase font-bold tracking-wider block">
                 Titik Terpilih:
               </span>
-              <p className="text-xs text-white font-medium line-clamp-2 leading-relaxed">
+              <p className="text-xs text-[#2a1c12] font-medium line-clamp-2 leading-relaxed">
                 {isLoadingAddress ? (
-                  <span className="text-[#a6998b] italic">Mendeteksi alamat dari titik...</span>
+                  <span className="text-[#75624f] italic">Mendeteksi alamat dari titik...</span>
                 ) : (
                   addressName
                 )}
               </p>
-              <span className="text-[11px] text-[#a6998b] font-mono mt-0.5 block">
+              <span className="text-[11px] text-[#75624f] font-mono mt-0.5 block">
                 {coords.lat.toFixed(6)}, {coords.lng.toFixed(6)}
               </span>
             </div>
@@ -614,7 +614,7 @@ function MapPickerModal({
             <button
               type="button"
               onClick={handleClose}
-              className="w-1/3 py-3 rounded-xl text-xs font-bold bg-[#251f1a] text-[#a6998b] hover:text-white transition-colors"
+              className="w-1/3 py-3 rounded-xl text-xs font-bold bg-[#efe4d0] text-[#75624f] hover:text-[#2a1c12] transition-colors"
             >
               Batal
             </button>
@@ -646,50 +646,50 @@ function OrderSuccessModal({
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-      <div className="bg-[#14110f] border border-[#25d366]/40 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl p-6 sm:p-7 relative text-center">
+      <div className="bg-[#f6efe3] border border-[#25d366]/40 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl p-6 sm:p-7 relative text-center">
         {/* Glow Header */}
-        <div className="w-16 h-16 rounded-2xl bg-[#25d366]/20 text-[#25d366] flex items-center justify-center mx-auto mb-4 border border-[#25d366]/40 shadow-lg shadow-[#25d366]/15">
+        <div className="w-16 h-16 rounded-2xl bg-[#25d366]/20 text-[#1a7f43] flex items-center justify-center mx-auto mb-4 border border-[#25d366]/40 shadow-lg shadow-[#25d366]/15">
           <Icon name="message" className="w-8 h-8 fill-current" />
         </div>
 
-        <span className="inline-block bg-[#25d366]/15 text-[#25d366] border border-[#25d366]/30 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase mb-2">
+        <span className="inline-block bg-[#25d366]/15 text-[#1a7f43] border border-[#25d366]/30 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase mb-2">
           Pesanan #{order.orderId} Disiapkan
         </span>
 
-        <h3 className="text-2xl font-black text-white mb-2">
+        <h3 className="text-2xl font-black text-[#2a1c12] mb-2">
           Kirim Chat di WhatsApp! 📲
         </h3>
-        <p className="text-xs text-[#a6998b] leading-relaxed">
-          Rincian pesanan sudah dibuat sesuai template. Pastikan Anda menekan tombol <b className="text-white">Kirim</b> di WhatsApp agar pesanan resmi tercatat & diproses oleh Bot kami.
+        <p className="text-xs text-[#75624f] leading-relaxed">
+          Rincian pesanan sudah dibuat sesuai template. Pastikan Anda menekan tombol <b className="text-[#2a1c12]">Kirim</b> di WhatsApp agar pesanan resmi tercatat & diproses oleh Bot kami.
         </p>
 
-        <div className="bg-[#1a1613] border border-white/10 rounded-2xl p-4 my-4 text-left space-y-2.5">
+        <div className="bg-[#fffaf1] border border-[#2a1c12]/12 rounded-2xl p-4 my-4 text-left space-y-2.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-[#a6998b]">Tujuan Bot WA</span>
-            <span className="text-[#25d366] font-bold font-mono">+62 822-9567-6595</span>
+            <span className="text-[#75624f]">Tujuan Bot WA</span>
+            <span className="text-[#1a7f43] font-bold font-mono">+62 822-9567-6595</span>
           </div>
           <div className="flex items-center justify-between text-xs">
-            <span className="text-[#a6998b]">Pemesan</span>
-            <span className="text-white font-medium">{order.name}</span>
+            <span className="text-[#75624f]">Pemesan</span>
+            <span className="text-[#2a1c12] font-medium">{order.name}</span>
           </div>
-          <div className="flex items-center justify-between text-xs pt-2 border-t border-white/5">
-            <span className="text-[#a6998b]">Total Tagihan</span>
-            <span className="text-[#e8a756] font-extrabold text-sm">Rp {order.total.toLocaleString('id-ID')}</span>
+          <div className="flex items-center justify-between text-xs pt-2 border-t border-[#2a1c12]/8">
+            <span className="text-[#75624f]">Total Tagihan</span>
+            <span className="text-[#9a4a1e] font-extrabold text-sm">Rp {order.total.toLocaleString('id-ID')}</span>
           </div>
         </div>
 
         {/* Status Steps */}
-        <div className="space-y-2 text-left bg-black/20 rounded-xl p-3.5 mb-5 border border-white/5 text-xs">
-          <div className="flex items-center gap-2 text-[#25d366]">
-            <span className="w-4 h-4 rounded-full bg-[#25d366]/20 border border-[#25d366] text-[#25d366] font-bold flex items-center justify-center text-[10px] shrink-0">1</span>
+        <div className="space-y-2 text-left bg-black/20 rounded-xl p-3.5 mb-5 border border-[#2a1c12]/8 text-xs">
+          <div className="flex items-center gap-2 text-[#1a7f43]">
+            <span className="w-4 h-4 rounded-full bg-[#25d366]/20 border border-[#25d366] text-[#1a7f43] font-bold flex items-center justify-center text-[10px] shrink-0">1</span>
             <span className="font-medium">Kirim chat template pesanan di WhatsApp</span>
           </div>
-          <div className="flex items-center gap-2 text-[#a6998b]">
-            <span className="w-4 h-4 rounded-full bg-white/10 text-[#a6998b] font-bold flex items-center justify-center text-[10px] shrink-0">2</span>
+          <div className="flex items-center gap-2 text-[#75624f]">
+            <span className="w-4 h-4 rounded-full bg-[#2a1c12]/10 text-[#75624f] font-bold flex items-center justify-center text-[10px] shrink-0">2</span>
             <span>Bot WA mencatat pesanan & membalas konfirmasi</span>
           </div>
-          <div className="flex items-center gap-2 text-[#a6998b]">
-            <span className="w-4 h-4 rounded-full bg-white/10 text-[#a6998b] font-bold flex items-center justify-center text-[10px] shrink-0">3</span>
+          <div className="flex items-center gap-2 text-[#75624f]">
+            <span className="w-4 h-4 rounded-full bg-[#2a1c12]/10 text-[#75624f] font-bold flex items-center justify-center text-[10px] shrink-0">3</span>
             <span>Barista meracik & mengantar pesanan Anda</span>
           </div>
         </div>
@@ -709,13 +709,280 @@ function OrderSuccessModal({
           <button
             type="button"
             onClick={onFinish}
-            className="w-full bg-white/10 hover:bg-white/15 text-white font-bold py-3 rounded-xl text-xs transition-colors cursor-pointer"
+            className="w-full bg-[#2a1c12]/10 hover:bg-[#2a1c12]/15 text-[#2a1c12] font-bold py-3 rounded-xl text-xs transition-colors cursor-pointer"
           >
             Selesai & Bersihkan Keranjang
           </button>
         </div>
       </div>
     </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Pelacakan pesanan
+// ---------------------------------------------------------------------------
+// URL Web App Google Apps Script (berakhiran /exec). Isi lewat file .env: VITE_TRACK_API_URL=...
+const TRACK_API_URL = import.meta.env.VITE_TRACK_API_URL as string | undefined
+const LAST_ORDER_KEY = 'wetu:lastOrderId'
+const TRACK_REFRESH_MS = 30000
+
+type TrackStatus = 'diterima' | 'diproses' | 'diantar' | 'selesai' | 'dibatalkan'
+
+interface TrackResult {
+  orderId: string
+  customer: string
+  status: TrackStatus
+  payment: 'pending' | 'approved' | 'rejected'
+  items: string[]
+  total: string
+  createdAt: string
+  updatedAt: string
+}
+
+const TRACK_STEPS: { key: TrackStatus; title: string; desc: string; icon: IconName }[] = [
+  { key: 'diterima', title: 'Pesanan diterima', desc: 'Pesananmu sudah tercatat di sistem kami.', icon: 'bag' },
+  { key: 'diproses', title: 'Sedang dibuat', desc: 'Barista kami sedang meracik pesananmu.', icon: 'coffee' },
+  { key: 'diantar', title: 'Sedang diantar', desc: 'Runner kami menuju lokasimu.', icon: 'bike' },
+  { key: 'selesai', title: 'Selesai', desc: 'Pesanan sudah sampai. Selamat menikmati!', icon: 'checkCircle' },
+]
+
+const PAYMENT_LABEL: Record<TrackResult['payment'], { text: string; cls: string }> = {
+  pending: { text: 'Menunggu verifikasi pembayaran', cls: 'bg-[#e8a756]/25 text-[#7a4a12]' },
+  approved: { text: 'Pembayaran terverifikasi', cls: 'bg-[#1a7f43]/15 text-[#1a7f43]' },
+  rejected: { text: 'Pembayaran ditolak', cls: 'bg-[#b3261e]/15 text-[#b3261e]' },
+}
+
+function normalizeOrderId(raw: string): string {
+  let id = raw.trim().toUpperCase().replace(/^#+/, '').replace(/\s+/g, '')
+  if (/^\d+$/.test(id)) id = `WT-${id}`
+  if (/^WT\d+$/.test(id)) id = `WT-${id.slice(2)}`
+  return id
+}
+
+function formatTrackTime(iso: string): string {
+  const d = new Date(iso)
+  if (!iso || isNaN(d.getTime())) return ''
+  return d.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+}
+
+function TrackOrderSection() {
+  const [input, setInput] = useState(() => {
+    try {
+      return localStorage.getItem(LAST_ORDER_KEY) || ''
+    } catch {
+      return ''
+    }
+  })
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [result, setResult] = useState<TrackResult | null>(null)
+  const [checkedAt, setCheckedAt] = useState<Date | null>(null)
+
+  const fetchStatus = async (rawId: string, silent = false) => {
+    const id = normalizeOrderId(rawId)
+    if (!/^WT-[A-Z0-9]+$/.test(id)) {
+      setError('Format ID tidak valid. Contoh: WT-1234')
+      setResult(null)
+      return
+    }
+    if (!TRACK_API_URL) {
+      setError('Layanan pelacakan belum aktif. Silakan hubungi admin lewat WhatsApp.')
+      setResult(null)
+      return
+    }
+
+    if (!silent) {
+      setLoading(true)
+      setError(null)
+    }
+    try {
+      const res = await fetch(`${TRACK_API_URL}?action=track&id=${encodeURIComponent(id)}`)
+      const data = await res.json()
+      if (data.ok) {
+        setResult(data as TrackResult)
+        setError(null)
+        setCheckedAt(new Date())
+        setInput(id)
+      } else if (!silent) {
+        setResult(null)
+        setError(
+          data.error === 'not_found'
+            ? `Pesanan ${id} belum ditemukan. Pastikan chat konfirmasi sudah terkirim ke bot WhatsApp, lalu coba lagi.`
+            : 'ID pesanan tidak valid. Contoh: WT-1234',
+        )
+      }
+    } catch {
+      if (!silent) {
+        setResult(null)
+        setError('Gagal menghubungi server. Periksa koneksi internet lalu coba lagi.')
+      }
+    } finally {
+      if (!silent) setLoading(false)
+    }
+  }
+
+  // Perbarui otomatis selama pesanan belum selesai/dibatalkan
+  const activeId = result?.orderId
+  const activeStatus = result?.status
+  useEffect(() => {
+    if (!activeId || activeStatus === 'selesai' || activeStatus === 'dibatalkan') return
+    const timer = setInterval(() => fetchStatus(activeId, true), TRACK_REFRESH_MS)
+    return () => clearInterval(timer)
+  }, [activeId, activeStatus])
+
+  const currentIndex = result ? TRACK_STEPS.findIndex((s) => s.key === result.status) : -1
+  const cancelled = result?.status === 'dibatalkan'
+
+  return (
+    <section id="lacak" className="py-20 lg:py-28 bg-[#efe4d0]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-5">
+          <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#9a4a1e] mb-4">
+            Lacak pesanan
+          </p>
+          <h2 className="font-display font-bold text-4xl md:text-5xl leading-tight tracking-tight mb-5">
+            Sudah dibuat atau <em className="font-semibold text-[#9a4a1e]">belum?</em>
+          </h2>
+          <p className="text-[#5b4a3a] leading-relaxed mb-8 max-w-md">
+            Masukkan ID pesananmu (contoh <span className="font-semibold">WT-1234</span>) untuk melihat sudah sampai tahap mana. Setiap status berubah, bot WhatsApp kami juga mengirim kabar langsung ke nomormu.
+          </p>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              fetchStatus(input)
+            }}
+            className="flex flex-col sm:flex-row gap-3 max-w-md"
+          >
+            <input
+              type="text"
+              inputMode="text"
+              autoComplete="off"
+              placeholder="WT-1234"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              aria-label="ID pesanan"
+              className="flex-1 bg-[#fffaf1] border border-[#2a1c12]/25 focus:border-[#2a1c12] rounded-full px-5 py-3.5 font-semibold tracking-wide uppercase placeholder:normal-case placeholder:font-normal placeholder-[#8c7b69] focus:outline-none transition-colors"
+            />
+            <button
+              type="submit"
+              disabled={loading || !input.trim()}
+              className="px-7 py-3.5 rounded-full bg-[#2a1c12] hover:bg-[#432a1a] disabled:opacity-50 disabled:cursor-not-allowed text-[#f6efe3] font-semibold transition-colors cursor-pointer"
+            >
+              {loading ? 'Mencari...' : 'Lacak'}
+            </button>
+          </form>
+
+          {error && (
+            <p role="alert" className="mt-4 text-sm text-[#b3261e] max-w-md leading-relaxed">
+              {error}
+            </p>
+          )}
+          <p className="mt-6 text-xs text-[#75624f] max-w-md leading-relaxed">
+            ID pesanan ada di pesan konfirmasi WhatsApp dari bot. Kamu juga bisa membalas bot dengan <span className="font-semibold">status WT-1234</span>.
+          </p>
+        </div>
+
+        <div className="lg:col-span-7">
+          {!result ? (
+            <div className="h-full min-h-64 rounded-3xl border border-dashed border-[#2a1c12]/25 flex items-center justify-center text-center p-10 text-[#75624f]">
+              <p className="max-w-xs leading-relaxed">
+                Status pesananmu akan muncul di sini setelah kamu memasukkan ID pesanan.
+              </p>
+            </div>
+          ) : (
+            <div className="bg-[#fffaf1] rounded-3xl border border-[#2a1c12]/10 p-6 sm:p-9">
+              <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-[#2a1c12]/12">
+                <div>
+                  <p className="text-xs text-[#75624f]">ID Pesanan</p>
+                  <p className="font-display font-bold text-3xl">#{result.orderId}</p>
+                  <p className="text-sm text-[#75624f] mt-1">
+                    Atas nama {result.customer}
+                    {formatTrackTime(result.createdAt) && <> · dipesan {formatTrackTime(result.createdAt)}</>}
+                  </p>
+                </div>
+                <span className={`text-xs font-bold px-3 py-1.5 rounded-full ${PAYMENT_LABEL[result.payment].cls}`}>
+                  {PAYMENT_LABEL[result.payment].text}
+                </span>
+              </div>
+
+              {cancelled ? (
+                <div className="my-7 rounded-2xl bg-[#b3261e]/10 text-[#8c1d17] p-5 leading-relaxed">
+                  <p className="font-bold mb-1">Pesanan dibatalkan</p>
+                  <p className="text-sm">
+                    Mohon maaf, pesanan ini dibatalkan. Balas chat bot dengan kata <span className="font-semibold">Admin</span> untuk dibantu langsung.
+                  </p>
+                </div>
+              ) : (
+                <ol className="my-7">
+                  {TRACK_STEPS.map((step, i) => {
+                    const done = i < currentIndex || result.status === 'selesai'
+                    const current = i === currentIndex && result.status !== 'selesai'
+                    return (
+                      <li key={step.key} className="flex gap-4">
+                        <div className="flex flex-col items-center">
+                          <span
+                            className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
+                              done
+                                ? 'bg-[#2a1c12] text-[#f6efe3]'
+                                : current
+                                  ? 'bg-[#e8a756] text-[#2a1c12] ring-4 ring-[#e8a756]/30'
+                                  : 'border border-[#2a1c12]/25 text-[#8c7b69]'
+                            }`}
+                          >
+                            <Icon name={done ? 'checkCircle' : step.icon} className="w-5 h-5" />
+                          </span>
+                          {i < TRACK_STEPS.length - 1 && (
+                            <span className={`w-px flex-1 min-h-8 ${done ? 'bg-[#2a1c12]' : 'bg-[#2a1c12]/20'}`} />
+                          )}
+                        </div>
+                        <div className={`pb-7 ${i === TRACK_STEPS.length - 1 ? 'pb-0' : ''}`}>
+                          <p className={`font-bold ${done || current ? '' : 'text-[#8c7b69]'}`}>
+                            {step.title}
+                            {current && (
+                              <span className="ml-2 text-[10px] uppercase tracking-wider bg-[#e8a756]/30 text-[#7a4a12] px-2 py-0.5 rounded-full align-middle">
+                                Saat ini
+                              </span>
+                            )}
+                          </p>
+                          <p className={`text-sm mt-0.5 ${done || current ? 'text-[#5b4a3a]' : 'text-[#8c7b69]'}`}>
+                            {step.desc}
+                          </p>
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ol>
+              )}
+
+              {result.items.length > 0 && (
+                <div className="pt-6 border-t border-[#2a1c12]/12">
+                  <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#9a4a1e] mb-3">Isi pesanan</p>
+                  <ul className="space-y-1.5 text-sm text-[#3d2c1f]">
+                    {result.items.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                  {result.total && result.total !== '-' && (
+                    <p className="mt-4 text-sm font-bold flex justify-between">
+                      <span>Total</span>
+                      <span>{result.total}</span>
+                    </p>
+                  )}
+                </div>
+              )}
+
+              <p className="mt-6 text-xs text-[#75624f]">
+                {formatTrackTime(result.updatedAt) && <>Status diperbarui {formatTrackTime(result.updatedAt)}. </>}
+                {checkedAt && <>Dicek {checkedAt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}. </>}
+                {!cancelled && result.status !== 'selesai' && 'Halaman ini menyegarkan status otomatis.'}
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -905,6 +1172,13 @@ export default function App() {
     // Buka WhatsApp langsung ke bot WhatsApp dengan template pesan
     window.open(waUrl, '_blank')
 
+    // Simpan ID agar otomatis terisi di fitur Lacak Pesanan
+    try {
+      localStorage.setItem(LAST_ORDER_KEY, `WT-${orderId.slice(3)}`)
+    } catch {
+      /* abaikan jika storage diblokir */
+    }
+
     // Tampilkan modal panduan konfirmasi
     setOrderSuccessModal({
       orderId,
@@ -926,86 +1200,96 @@ export default function App() {
     setIsCartOpen(false)
   }
 
+  const featured = PRODUCTS[0]
+  const testimonials = [
+    {
+      name: 'Andi Setiawan',
+      role: 'Reservoir Engineer',
+      text: 'Kopi Aren Cloud-nya juara! Sangat membantu buat melek pas lagi review data bor di siang hari. Pengiriman cepat banget.',
+      rating: 5,
+    },
+    {
+      name: 'Sari Rahayu',
+      role: 'Finance Dept',
+      text: 'Suka banget sama Japanese Cold Drip-nya, clean dan seger. Akhirnya gak perlu turun gedung cuma buat cari kopi enak.',
+      rating: 5,
+    },
+    {
+      name: 'Budi Hartono',
+      role: 'IT Support',
+      text: 'Pelayanannya ramah, barista runner-nya hafal jalan pintas antar gedung. Cocok buat pesen barengan satu tim.',
+      rating: 4,
+    },
+  ]
+
   return (
-    <div className="min-h-screen bg-[#0c0a09] text-[#faf5ee] selection:bg-[#e8a756] selection:text-black">
+    <div className="min-h-screen bg-[#f6efe3] text-[#2a1c12] selection:bg-[#e8a756] selection:text-[#2a1c12]">
       {/* Toast Notification */}
       {notification && (
-        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 bg-[#1c1815] border border-[#e8a756]/40 text-[#faf5ee] px-5 py-3.5 rounded-xl shadow-2xl backdrop-blur-md animate-slide-down">
+        <div className="fixed top-6 right-6 z-[60] flex items-center gap-3 bg-[#2a1c12] text-[#f6efe3] px-5 py-3.5 rounded-xl shadow-2xl animate-slide-down">
           <Icon name="sparkles" className="w-5 h-5 text-[#e8a756] shrink-0" />
           <p className="text-sm font-medium">{notification}</p>
         </div>
       )}
 
-      {/* Top Banner Notice */}
-      <div className="bg-gradient-to-r from-[#2a1e16] via-[#1a1410] to-[#2a1e16] border-b border-[#e8a756]/15 py-2 px-4 text-center text-xs text-[#d6ccbf]">
-        <div className="max-w-6xl mx-auto flex items-center justify-center gap-2 flex-wrap">
-          <span className="inline-flex items-center gap-1 font-semibold text-[#e8a756]">
-            <Icon name="sparkles" className="w-3.5 h-3.5" /> Promo Spesial Ruang Kerja:
-          </span>
-          <span>Gratis ongkir antar ke ruangan untuk pemesanan minimal 3 cup!</span>
-          <a
-            href="#menu"
-            className="underline hover:text-white font-medium ml-1 transition-colors"
-          >
-            Pesan sekarang →
+      {/* Top Notice */}
+      <div className="bg-[#2a1c12] py-2 px-4 text-center text-xs text-[#e9dcc6]">
+        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+          <span className="font-semibold text-[#e8a756]">Promo ruang kerja</span>
+          <span className="opacity-40">/</span>
+          <span>Gratis ongkir antar ke ruangan untuk pemesanan minimal 3 cup</span>
+          <a href="#menu" className="underline underline-offset-2 hover:text-white font-medium ml-1">
+            Pesan sekarang
           </a>
         </div>
       </div>
 
-      {/* Floating Glass Navbar */}
-      <header className="sticky top-0 z-40 bg-[#0c0a09]/85 backdrop-blur-md border-b border-white/[0.07]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          {/* Brand */}
-          <a href="#" className="flex items-center gap-3.5 group">
-            <div className="w-12 h-12 rounded-full p-0.5 bg-gradient-to-br from-[#e8a756] to-[#a46824] shadow-lg shadow-[#e8a756]/20 group-hover:scale-105 transition-transform flex items-center justify-center">
-              <img
-                src="/logo.png"
-                alt="WE'TU Kopi Logo"
-                className="w-full h-full rounded-full object-cover bg-white"
-              />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl tracking-tight text-white group-hover:text-[#e8a756] transition-colors">
-                  WE'TU Kopi
-                </span>
-                <span className="text-[10px] bg-[#e8a756]/15 text-[#e8a756] border border-[#e8a756]/30 px-1.5 py-0.5 rounded font-bold uppercase">
-                  PHR Hub
-                </span>
-              </div>
-              <span className="text-xs text-[#a6998b] block font-medium">
-                Freshly Brewed at Pertamina Hulu Rokan
+      {/* Header */}
+      <header className="sticky top-0 z-40 bg-[#f6efe3]/90 backdrop-blur-md border-b border-[#2a1c12]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-4">
+          <a href="#" className="flex items-center gap-3 group">
+            <img
+              src="/logo.png"
+              alt="WE'TU Kopi Logo"
+              className="w-11 h-11 rounded-full object-cover bg-white ring-1 ring-[#2a1c12]/15"
+            />
+            <div className="leading-tight">
+              <span className="font-display font-bold text-xl tracking-tight text-[#2a1c12] block">
+                WE'TU Kopi
               </span>
+              <span className="text-[11px] text-[#75624f] hidden xl:block whitespace-nowrap">PHR Hub · Pertamina Hulu Rokan</span>
             </div>
           </a>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#d6ccbf]">
-            <a href="#menu" className="hover:text-[#e8a756] transition-colors">
-              Katalog Menu
+          <nav className="hidden md:flex items-center gap-6 lg:gap-10 text-sm font-semibold text-[#2a1c12] whitespace-nowrap">
+            <a href="#menu" className="hover:text-[#9a4a1e] transition-colors">
+              Menu
             </a>
-            <a href="#testimoni" className="hover:text-[#e8a756] transition-colors">
+            <a href="#lacak" className="hover:text-[#9a4a1e] transition-colors">
+              Lacak Pesanan
+            </a>
+            <a href="#testimoni" className="hover:text-[#9a4a1e] transition-colors">
               Testimoni
+            </a>
+            <a href="#kontak" className="hover:text-[#9a4a1e] transition-colors">
+              Kontak
             </a>
           </nav>
 
-          {/* Header Action Buttons */}
-          <div className="flex items-center gap-3">
-            {/* Live Operational Status */}
-            <div className="hidden lg:flex items-center gap-2 bg-[#171412] border border-white/10 px-3 py-1.5 rounded-full text-xs font-medium text-[#d6ccbf]">
-              <span className="w-2 h-2 rounded-full bg-[#25d366] animate-pulse"></span>
+          <div className="flex items-center gap-4">
+            <div className="hidden xl:flex items-center gap-2 text-xs font-medium text-[#75624f] whitespace-nowrap">
+              <span className="w-2 h-2 rounded-full bg-[#2e9a57]"></span>
               <span>Buka · 07:30–15:00 WIB</span>
             </div>
 
-            {/* Cart Trigger Button */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative flex items-center gap-2 bg-[#1c1815] hover:bg-[#25201c] border border-[#e8a756]/30 hover:border-[#e8a756] text-[#faf5ee] px-4 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-sm group"
+              className="relative flex items-center gap-2 bg-[#2a1c12] hover:bg-[#432a1a] text-[#f6efe3] pl-4 pr-5 py-2.5 rounded-full text-sm font-semibold transition-colors cursor-pointer"
             >
-              <Icon name="bag" className="w-4 h-4 text-[#e8a756] group-hover:scale-110 transition-transform" />
+              <Icon name="bag" className="w-4 h-4" />
               <span className="hidden sm:inline">Pesanan Kantor</span>
               {totalCartCount > 0 && (
-                <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#e8a756] text-[10px] font-bold text-black">
+                <span className="flex h-5 min-w-5 px-1 items-center justify-center rounded-full bg-[#e8a756] text-[11px] font-bold text-[#2a1c12]">
                   {totalCartCount}
                 </span>
               )}
@@ -1014,82 +1298,111 @@ export default function App() {
         </div>
       </header>
 
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden pt-20 pb-32">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[#0c0a09]">
-            <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-[#e8a756]/10 blur-[120px]" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-[#a46824]/10 blur-[120px]" />
-          </div>
-        </div>
+      {/* HERO */}
+      <section className="relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-12 pb-20 lg:pt-20 lg:pb-28 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div className="lg:col-span-7 order-2 lg:order-1">
+            <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#9a4a1e] mb-6">
+              Specialty coffee untuk karyawan PHR
+            </p>
+            <h1 className="font-display font-bold text-5xl sm:text-6xl xl:text-7xl leading-[1.04] tracking-tight text-[#2a1c12] mb-7">
+              Awali hari,
+              <br />
+              <em className="font-semibold text-[#9a4a1e]">lebih produktif.</em>
+            </h1>
+            <p className="text-lg text-[#5b4a3a] max-w-xl leading-relaxed mb-10">
+              Racikan kopi pre-order yang diantar langsung ke meja kerja Anda di seluruh gedung Pertamina Hulu Rokan. Pesan lewat website, konfirmasi lewat WhatsApp.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 mb-14">
+              <a
+                href="#menu"
+                className="px-7 py-4 rounded-full bg-[#e8a756] hover:bg-[#f0b469] text-[#2a1c12] font-bold flex items-center justify-center gap-2 group transition-colors"
+              >
+                <span>Lihat menu</span>
+                <Icon name="arrowRight" className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </a>
+              <a
+                href="#lacak"
+                className="px-7 py-4 rounded-full border border-[#2a1c12]/30 hover:border-[#2a1c12] text-[#2a1c12] font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                Lacak pesanan
+              </a>
+            </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 bg-[#1c1815] border border-[#e8a756]/30 px-3 py-1 rounded-full text-xs font-bold text-[#e8a756] mb-6 animate-fade-in">
-            <Icon name="sparkles" className="w-3 h-3" />
-            <span>Specialty Coffee for PHR Professionals</span>
+            <dl className="grid grid-cols-3 max-w-lg border-t border-[#2a1c12]/15 pt-6 gap-4">
+              <div>
+                <dt className="text-xs text-[#75624f] mb-1">Pilihan menu</dt>
+                <dd className="font-display text-3xl font-bold">{PRODUCTS.length}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-[#75624f] mb-1">Jam layanan</dt>
+                <dd className="font-display text-3xl font-bold">07.30</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-[#75624f] mb-1">Gratis ongkir</dt>
+                <dd className="font-display text-3xl font-bold">3 cup</dd>
+              </div>
+            </dl>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black tracking-tighter text-white mb-6 leading-tight animate-slide-up">
-            Awali Hari <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e8a756] to-[#fcd4a3]">
-              Lebih Produktif
-            </span>
-          </h1>
-          <p className="text-[#a6998b] text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed animate-slide-up" style={{ animationDelay: '0.1s' }}>
-            Nikmati racikan kopi kualitas premium yang diantar langsung ke meja kerja Anda di seluruh gedung Pertamina Hulu Rokan.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style={{ animationDelay: '0.2s' }}>
-            <a
-              href="#menu"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl gold-gradient-bg text-black font-extrabold text-lg shadow-xl shadow-[#e8a756]/20 hover:scale-105 transition-transform flex items-center justify-center gap-2 group"
-            >
-              <span>Jelajahi Katalog</span>
-              <Icon name="arrowRight" className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </a>
-            <a
-              href="#testimoni"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#1c1815] text-white font-bold text-lg border border-white/10 hover:bg-[#25201c] transition-colors flex items-center justify-center gap-2"
-            >
-              <Icon name="star" className="w-5 h-5 text-[#e8a756]" />
-              <span>Lihat Testimoni</span>
-            </a>
+
+          <div className="lg:col-span-5 order-1 lg:order-2 relative">
+            <div className="relative mx-auto max-w-md lg:max-w-none">
+              <div className="aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-3xl bg-[#ebe0cc]">
+                <img
+                  src={featured.image}
+                  alt={featured.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-6 -left-2 sm:-left-8 bg-[#fffaf1] border border-[#2a1c12]/10 shadow-xl shadow-[#2a1c12]/10 rounded-2xl p-4 pr-6 max-w-[250px]">
+                <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-[#9a4a1e]">
+                  {featured.badge}
+                </span>
+                <p className="font-display font-bold text-lg leading-tight mt-1">{featured.name}</p>
+                <p className="text-sm text-[#75624f] mt-1">
+                  Rp {featured.price.toLocaleString('id-ID')}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* MENU SECTION */}
-      <section id="menu" className="py-24 bg-[#0f0d0b]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="space-y-2">
-              <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight">
-                Katalog <span className="text-[#e8a756]">Menu</span>
-              </h2>
-              <p className="text-[#a6998b] font-medium">
-                Pilih teman kerja terbaikmu hari ini.
+      {/* MENU */}
+      <section id="menu" className="py-20 lg:py-28 bg-[#fffaf1] border-y border-[#2a1c12]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="grid lg:grid-cols-12 gap-8 mb-12">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#9a4a1e] mb-4">
+                Daftar menu
               </p>
+              <h2 className="font-display font-bold text-4xl md:text-5xl leading-tight tracking-tight">
+                Pilih teman kerja
+                <br />
+                <em className="font-semibold text-[#9a4a1e]">terbaikmu hari ini.</em>
+              </h2>
             </div>
-            
-            {/* Search & Filter */}
-            <div className="flex flex-col sm:flex-row gap-3">
+
+            <div className="lg:col-span-7 flex flex-col justify-end gap-5">
               <div className="relative">
-                <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6b5e52]" />
+                <Icon name="search" className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#75624f]" />
                 <input
                   type="text"
-                  placeholder="Cari kopi..."
-                  className="bg-[#1c1815] border border-white/10 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-[#6b5e52] focus:outline-none focus:border-[#e8a756] transition-colors w-full sm:w-64"
+                  placeholder="Cari kopi, rasa, atau kategori"
+                  className="w-full bg-transparent border-0 border-b border-[#2a1c12]/30 focus:border-[#2a1c12] pl-7 pr-2 py-3 text-base text-[#2a1c12] placeholder-[#8c7b69] focus:outline-none transition-colors"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
-              <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar">
+              <div className="flex flex-wrap items-center gap-2">
                 {CATEGORIES.map((cat) => (
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                    className={`px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       selectedCategory === cat
-                        ? 'bg-[#e8a756] text-black shadow-lg shadow-[#e8a756]/20'
-                        : 'bg-[#1c1815] text-[#a6998b] border border-white/10 hover:text-white'
+                        ? 'bg-[#2a1c12] text-[#f6efe3]'
+                        : 'border border-[#2a1c12]/25 text-[#2a1c12] hover:border-[#2a1c12]'
                     }`}
                   >
                     {cat}
@@ -1099,222 +1412,191 @@ export default function App() {
             </div>
           </div>
 
-          {/* Products Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Menu list */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-16">
             {filteredProducts.map((product) => (
-              <div
+              <article
                 key={product.id}
-                className="group bg-[#171412] border border-white/5 rounded-3xl overflow-hidden hover:border-[#e8a756]/40 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-2xl hover:shadow-[#e8a756]/10"
+                className="group grid grid-cols-[104px_1fr] sm:grid-cols-[132px_1fr] gap-4 sm:gap-6 py-7 border-t border-[#2a1c12]/15"
               >
-                {/* Image Wrapper */}
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="relative">
                   <img
                     src={product.image}
                     alt={product.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full aspect-square object-cover rounded-2xl"
                   />
                   {product.badge && (
-                    <div className="absolute top-4 left-4 bg-[#e8a756] text-black text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-wider shadow-lg">
+                    <span className="absolute -top-2 -left-2 bg-[#e8a756] text-[#2a1c12] text-[9px] font-extrabold px-2 py-1 rounded-full uppercase tracking-wider">
                       {product.badge}
-                    </div>
+                    </span>
                   )}
-                  <div className="absolute bottom-4 right-4 flex items-center gap-1 bg-black/60 backdrop-blur-md px-2 py-1 rounded-lg text-xs font-bold text-white">
-                    <Icon name="star" className="w-3 h-3 text-yellow-400 fill-yellow-400" />
-                    <span>{product.rating}</span>
-                    <span className="text-white/50 font-normal">({product.reviewsCount})</span>
-                  </div>
                 </div>
 
-                {/* Content */}
-                <div className="p-6 space-y-4">
-                  <div className="flex justify-between items-start gap-2">
-                    <h3 className="font-bold text-lg text-white group-hover:text-[#e8a756] transition-colors leading-tight">
-                      {product.name}
-                    </h3>
-                    <span className="text-lg font-black text-white whitespace-nowrap">
+                <div className="flex flex-col min-w-0">
+                  <div className="flex items-baseline gap-3">
+                    <h3 className="font-display font-bold text-xl leading-tight">{product.name}</h3>
+                    <span className="flex-1 border-b border-dotted border-[#2a1c12]/35 translate-y-[-4px] min-w-4" />
+                    <span className="font-bold whitespace-nowrap">
                       Rp {product.price.toLocaleString('id-ID')}
                     </span>
                   </div>
-                  <p className="text-sm text-[#a6998b] line-clamp-2 leading-relaxed">
+                  <p className="text-sm text-[#5b4a3a] leading-relaxed mt-2 line-clamp-2">
                     {product.note}
                   </p>
-                  <div className="flex flex-wrap gap-2">
-                    {product.tags.map((tag) => (
-                      <span key={tag} className="text-[10px] font-medium bg-white/5 text-[#d6ccbf] px-2 py-0.5 rounded-md border border-white/5">
-                        {tag}
-                      </span>
-                    ))}
-                    <span className="text-[10px] font-bold bg-[#e8a756]/10 text-[#e8a756] px-2 py-0.5 rounded-md border border-[#e8a756]/20">
-                      {product.caffeine} Caffeine
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-xs text-[#75624f]">
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#2a1c12]">
+                      <Icon name="star" className="w-3 h-3 text-[#c98a2b] fill-[#c98a2b]" />
+                      {product.rating}
+                      <span className="font-normal text-[#75624f]">({product.reviewsCount})</span>
                     </span>
+                    <span>{product.tags.join(' · ')}</span>
+                    <span className="font-semibold text-[#9a4a1e]">{product.caffeine} caffeine</span>
                   </div>
-                  <button
-                    onClick={() => setCustomizingProduct(product)}
-                    className="w-full py-3 rounded-xl bg-white/5 hover:bg-[#e8a756] hover:text-black text-white font-bold text-sm transition-all flex items-center justify-center gap-2 group/btn border border-white/10 hover:border-transparent"
-                  >
-                    <Icon name="plus" className="w-4 h-4 group-hover/btn:scale-110 transition-transform" />
-                    <span>Tambah Pesanan</span>
-                  </button>
+                  <div className="mt-4">
+                    <button
+                      onClick={() => setCustomizingProduct(product)}
+                      className="inline-flex items-center gap-2 pl-3 pr-4 py-2 rounded-full border border-[#2a1c12]/30 hover:bg-[#2a1c12] hover:text-[#f6efe3] hover:border-[#2a1c12] text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                      <Icon name="plus" className="w-4 h-4" />
+                      <span>Tambah pesanan</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
 
           {filteredProducts.length === 0 && (
-            <div className="text-center py-20 space-y-4">
-              <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto">
-                <Icon name="search" className="w-10 h-10 text-[#6b5e52]" />
-              </div>
-              <h3 className="text-xl font-bold text-white">Menu tidak ditemukan</h3>
-              <p className="text-[#a6998b]">Coba keyword lain atau ganti kategori.</p>
+            <div className="text-center py-20 space-y-3 border-t border-[#2a1c12]/15">
+              <h3 className="font-display text-2xl font-bold">Menu tidak ditemukan</h3>
+              <p className="text-[#75624f]">Coba keyword lain atau ganti kategori.</p>
             </div>
           )}
         </div>
       </section>
 
-      {/* TESTIMONIAL SECTION */}
-      <section id="testimoni" className="py-24 bg-[#0c0a09]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-black text-white mb-4">Testi<span className="text-[#e8a756]">moni</span></h2>
-            <p className="text-[#a6998b]">Apa kata mereka tentang mood booster harian kami.</p>
-          </div>
+      {/* LACAK PESANAN */}
+      <TrackOrderSection />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                name: 'Andi Setiawan',
-                role: 'Reservoir Engineer',
-                text: 'Kopi Aren Cloud-nya juara! Sangat membantu buat melek pas lagi review data bor di siang hari. Pengiriman cepat banget.',
-                rating: 5,
-              },
-              {
-                name: 'Sari Rahayu',
-                role: 'Finance Dept',
-                text: 'Suka banget sama Japanese Cold Drip-nya, clean dan seger. Akhirnya gak perlu turun gedung cuma buat cari kopi enak.',
-                rating: 5,
-              },
-              {
-                name: 'Budi Hartono',
-                role: 'IT Support',
-                text: 'Pelayanannya ramah, barista runner-nya hafal jalan pintas antar gedung. Cocok buat pesen barengan satu tim.',
-                rating: 4,
-              },
-            ].map((t, i) => (
-              <div key={i} className="bg-[#171412] border border-white/5 p-8 rounded-3xl relative group hover:border-[#e8a756]/30 transition-all">
-                <div className="flex gap-1 text-yellow-400 mb-4">
-                  {Array.from({ length: 5 }).map((_, star) => (
-                    <Icon
-                      key={star}
-                      name="star"
-                      className={`w-4 h-4 ${star < t.rating ? 'fill-yellow-400' : 'text-white/20'}`}
-                    />
-                  ))}
+      {/* TESTIMONI */}
+      <section id="testimoni" className="py-20 lg:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#9a4a1e] mb-4">
+            Testimoni
+          </p>
+          <h2 className="font-display font-bold text-4xl md:text-5xl leading-tight tracking-tight mb-14 max-w-2xl">
+            Apa kata mereka tentang <em className="font-semibold text-[#9a4a1e]">mood booster</em> harian kami.
+          </h2>
+
+          <div className="grid lg:grid-cols-5 gap-6">
+            <figure className="lg:col-span-3 bg-[#2a1c12] text-[#f6efe3] rounded-3xl p-8 sm:p-12 flex flex-col justify-between gap-10">
+              <blockquote className="font-display text-2xl sm:text-3xl leading-snug">
+                “{testimonials[0].text}”
+              </blockquote>
+              <figcaption className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-full bg-[#e8a756] text-[#2a1c12] flex items-center justify-center font-bold">
+                  {testimonials[0].name[0]}
                 </div>
-                <p className="text-[#d6ccbf] italic mb-6 leading-relaxed">"{t.text}"</p>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#e8a756] to-[#a46824] flex items-center justify-center font-bold text-black text-sm">
-                    {t.name[0]}
-                  </div>
-                  <div>
-                    <h4 className="text-white font-bold text-sm">{t.name}</h4>
-                    <p className="text-xs text-[#a6998b]">{t.role}</p>
-                  </div>
+                <div>
+                  <p className="font-bold text-sm">{testimonials[0].name}</p>
+                  <p className="text-xs text-[#cdbba2]">{testimonials[0].role}</p>
                 </div>
-              </div>
-            ))}
+              </figcaption>
+            </figure>
+
+            <div className="lg:col-span-2 flex flex-col gap-6">
+              {testimonials.slice(1).map((t) => (
+                <figure key={t.name} className="flex-1 border border-[#2a1c12]/15 rounded-3xl p-7 bg-[#fffaf1] flex flex-col justify-between gap-6">
+                  <div className="flex gap-0.5">
+                    {Array.from({ length: 5 }).map((_, star) => (
+                      <Icon
+                        key={star}
+                        name="star"
+                        className={`w-4 h-4 ${star < t.rating ? 'text-[#c98a2b] fill-[#c98a2b]' : 'text-[#2a1c12]/20'}`}
+                      />
+                    ))}
+                  </div>
+                  <blockquote className="text-[#3d2c1f] leading-relaxed">“{t.text}”</blockquote>
+                  <figcaption className="text-sm">
+                    <span className="font-bold">{t.name}</span>
+                    <span className="text-[#75624f]"> · {t.role}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-white/[0.08] bg-[#090706] py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-            {/* Col 1: Brand info */}
-            <div className="md:col-span-2 space-y-4">
-              <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-full p-0.5 bg-gradient-to-br from-[#e8a756] to-[#a46824] shadow-lg shadow-[#e8a756]/20 flex items-center justify-center">
-                  <img
-                    src="/logo.png"
-                    alt="WE'TU Kopi Logo"
-                    className="w-full h-full rounded-full object-cover bg-white"
-                  />
-                </div>
-                <div>
-                  <span className="font-extrabold text-xl text-white block">
-                    WE'TU Kopi
-                  </span>
-                  <span className="text-xs text-[#a6998b]">
-                    Teman Ngopi di Hari Produktif Anda
-                  </span>
-                </div>
+      <footer id="kontak" className="bg-[#2a1c12] text-[#e9dcc6] pt-16 pb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-14">
+            <div className="md:col-span-6 space-y-5">
+              <div className="flex items-center gap-3">
+                <img
+                  src="/logo.png"
+                  alt="WE'TU Kopi Logo"
+                  className="w-12 h-12 rounded-full object-cover bg-white"
+                />
+                <span className="font-display font-bold text-2xl text-[#f6efe3]">WE'TU Kopi</span>
               </div>
-              <p className="text-xs text-[#a6998b] leading-relaxed max-w-md">
+              <p className="text-sm leading-relaxed max-w-md text-[#cdbba2]">
                 Menyajikan kopi kualitas kafe specialty langsung ke meja kerja Anda di area komplek perkantoran Pertamina Hulu Rokan. Praktis, cepat, dan segar setiap saat.
               </p>
-              <div className="flex items-center gap-3 text-xs text-[#d6ccbf]">
-                <span className="inline-flex items-center gap-1.5 bg-[#25d366]/15 text-[#25d366] px-2.5 py-1 rounded-full font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#25d366]"></span>
-                  Senin – Jumat: 07:30 – 15:00 WIB
-                </span>
-              </div>
             </div>
 
-            {/* Col 2: Navigasi */}
-            <div className="space-y-3">
-              <h5 className="text-xs font-bold uppercase tracking-wider text-white">
-                Navigasi Cepat
-              </h5>
-              <ul className="space-y-2 text-xs text-[#a6998b]">
+            <div className="md:col-span-3 space-y-4">
+              <h5 className="text-xs font-bold uppercase tracking-[0.16em] text-[#e8a756]">Jelajahi</h5>
+              <ul className="space-y-2 text-sm">
                 <li>
-                  <a href="#menu" className="hover:text-[#e8a756] transition-colors">
-                    Katalog Menu & Harga
-                  </a>
+                  <a href="#menu" className="hover:text-white transition-colors">Menu & harga</a>
                 </li>
                 <li>
-                  <a href="#testimoni" className="hover:text-[#e8a756] transition-colors">
-                    Testimoni Pelanggan
-                  </a>
+                  <a href="#lacak" className="hover:text-white transition-colors">Lacak pesanan</a>
+                </li>
+                <li>
+                  <a href="#testimoni" className="hover:text-white transition-colors">Testimoni</a>
                 </li>
               </ul>
             </div>
 
-            {/* Col 3: Hubungi kami */}
-            <div className="space-y-3">
-              <h5 className="text-xs font-bold uppercase tracking-wider text-white">
-                Kontak & Pemesanan
-              </h5>
-              <div className="space-y-2 text-xs text-[#a6998b]">
-                <p className="flex items-center gap-2">
-                  <Icon name="message" className="w-4 h-4 text-[#25d366]" />
+            <div className="md:col-span-3 space-y-4">
+              <h5 className="text-xs font-bold uppercase tracking-[0.16em] text-[#e8a756]">Kontak & pemesanan</h5>
+              <div className="space-y-3 text-sm">
+                <p className="flex items-start gap-2.5">
+                  <Icon name="message" className="w-4 h-4 mt-0.5 text-[#e8a756] shrink-0" />
                   <span>WhatsApp Barista: +62 822-9567-6595</span>
                 </p>
-                <p className="flex items-center gap-2">
-                  <Icon name="mapPin" className="w-4 h-4 text-[#e8a756]" />
+                <p className="flex items-start gap-2.5">
+                  <Icon name="mapPin" className="w-4 h-4 mt-0.5 text-[#e8a756] shrink-0" />
                   <span>Komplek Pertamina Hulu Rokan, Riau</span>
                 </p>
-                <p className="text-[11px] text-[#6b5e52] pt-2">
-                  *Untuk kerjasama catering & event kantor, hubungi admin via WA.
+                <p className="flex items-start gap-2.5">
+                  <Icon name="clock" className="w-4 h-4 mt-0.5 text-[#e8a756] shrink-0" />
+                  <span>Senin – Jumat, 07:30 – 15:00 WIB</span>
+                </p>
+                <p className="text-xs text-[#a99880] pt-1">
+                  Untuk kerjasama catering & event kantor, hubungi admin via WA.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6b5e52]">
+          <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#a99880]">
             <p>© {new Date().getFullYear()} WE'TU Kopi. Hak Cipta Dilindungi.</p>
-            <p>Didesain dengan ❤️ untuk seluruh pejuang produktif PHR.</p>
+            <p>Didesain untuk seluruh pejuang produktif PHR.</p>
           </div>
         </div>
       </footer>
 
       {/* CUSTOMIZE PRODUCT MODAL */}
       {customizingProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-slide-down">
-          <div className="bg-[#171412] border border-[#e8a756]/30 rounded-3xl max-w-md w-full p-6 space-y-6 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2a1c12]/55 backdrop-blur-sm animate-slide-down">
+          <div className="bg-[#fffaf1] border border-[#e8a756]/30 rounded-3xl max-w-md w-full p-6 space-y-6 shadow-2xl relative">
             <button
               onClick={() => setCustomizingProduct(null)}
-              className="absolute top-4 right-4 text-[#a6998b] hover:text-white p-2"
+              className="absolute top-4 right-4 text-[#75624f] hover:text-[#2a1c12] p-2"
             >
               <Icon name="x" className="w-5 h-5" />
             </button>
@@ -1324,16 +1606,16 @@ export default function App() {
               <img
                 src={customizingProduct.image}
                 alt={customizingProduct.name}
-                className="w-20 h-20 rounded-2xl object-cover shrink-0 border border-white/10"
+                className="w-20 h-20 rounded-2xl object-cover shrink-0 border border-[#2a1c12]/12"
               />
               <div>
-                <span className="text-[10px] text-[#e8a756] font-bold uppercase">
+                <span className="text-[10px] text-[#9a4a1e] font-bold uppercase">
                   {customizingProduct.category}
                 </span>
-                <h4 className="text-lg font-bold text-white">
+                <h4 className="text-lg font-bold text-[#2a1c12]">
                   {customizingProduct.name}
                 </h4>
-                <span className="text-sm font-extrabold text-[#e8a756]">
+                <span className="text-sm font-extrabold text-[#9a4a1e]">
                   Rp {customizingProduct.price.toLocaleString('id-ID')}
                 </span>
               </div>
@@ -1342,7 +1624,7 @@ export default function App() {
             {/* Sugar Level Options */}
             {customizingProduct.price >= 20000 && (
               <div className="space-y-2">
-                <label className="text-xs font-bold text-white block">
+                <label className="text-xs font-bold text-[#2a1c12] block">
                   Tingkat Kemanisan (Sugar Level):
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -1353,7 +1635,7 @@ export default function App() {
                       className={`py-2 px-3 rounded-xl text-xs font-bold transition-all ${
                         custSugar === s
                           ? 'bg-[#e8a756] text-black shadow-md'
-                          : 'bg-[#221c17] text-[#a6998b] border border-white/5 hover:text-white'
+                          : 'bg-[#efe4d0] text-[#75624f] border border-[#2a1c12]/8 hover:text-[#2a1c12]'
                       }`}
                     >
                       {s}
@@ -1366,7 +1648,7 @@ export default function App() {
             {/* Ice / Temperature Options */}
             {customizingProduct.price >= 20000 && (
               <div className="space-y-2">
-                <label className="text-xs font-bold text-white block">
+                <label className="text-xs font-bold text-[#2a1c12] block">
                   Suhu Minuman:
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -1377,7 +1659,7 @@ export default function App() {
                       className={`py-2 px-3 rounded-xl text-xs font-bold transition-all ${
                         custIce === i
                           ? 'bg-[#e8a756] text-black shadow-md'
-                          : 'bg-[#221c17] text-[#a6998b] border border-white/5 hover:text-white'
+                          : 'bg-[#efe4d0] text-[#75624f] border border-[#2a1c12]/8 hover:text-[#2a1c12]'
                       }`}
                     >
                       {i}
@@ -1391,7 +1673,7 @@ export default function App() {
             <div className="pt-2 flex gap-3">
               <button
                 onClick={() => setCustomizingProduct(null)}
-                className="w-1/3 py-3 rounded-xl text-xs font-bold bg-[#221c17] text-[#a6998b] hover:text-white"
+                className="w-1/3 py-3 rounded-xl text-xs font-bold bg-[#efe4d0] text-[#75624f] hover:text-[#2a1c12]"
               >
                 Batal
               </button>
@@ -1409,17 +1691,17 @@ export default function App() {
 
       {/* TEAM CART & OFFICE DELIVERY DRAWER */}
       {isCartOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm animate-slide-down">
-          <div className="w-full max-w-lg bg-[#14110f] border-l border-white/10 h-full flex flex-col shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 flex justify-end bg-[#2a1c12]/55 backdrop-blur-sm animate-slide-down">
+          <div className="w-full max-w-lg bg-[#f6efe3] border-l border-[#2a1c12]/12 h-full flex flex-col shadow-2xl overflow-hidden">
             {/* Drawer Header */}
-            <div className="p-6 border-b border-white/10 flex items-center justify-between bg-[#191512]">
+            <div className="p-6 border-b border-[#2a1c12]/12 flex items-center justify-between bg-[#fffaf1]">
               <div className="flex items-center gap-2.5">
-                <Icon name="bag" className="w-5 h-5 text-[#e8a756]" />
+                <Icon name="bag" className="w-5 h-5 text-[#9a4a1e]" />
                 <div>
-                  <h3 className="text-base font-extrabold text-white">
+                  <h3 className="text-base font-extrabold text-[#2a1c12]">
                     Pesanan Kantor Tim Anda
                   </h3>
-                  <span className="text-xs text-[#a6998b]">
+                  <span className="text-xs text-[#75624f]">
                     {totalCartCount} Item di dalam keranjang
                   </span>
                 </div>
@@ -1427,23 +1709,23 @@ export default function App() {
 
               <button
                 onClick={() => setIsCartOpen(false)}
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-white flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-[#2a1c12]/5 hover:bg-[#2a1c12]/10 text-[#2a1c12] flex items-center justify-center transition-colors"
               >
                 <Icon name="x" className="w-4 h-4" />
               </button>
             </div>
 
             {/* Free Delivery Meter */}
-            <div className="bg-[#1e1814] px-6 py-3 border-b border-[#e8a756]/20">
+            <div className="bg-[#f1e6d2] px-6 py-3 border-b border-[#e8a756]/20">
               <div className="flex items-center justify-between text-xs font-bold mb-1.5">
-                <span className={isFreeDelivery ? 'text-[#25d366]' : 'text-[#e8a756]'}>
+                <span className={isFreeDelivery ? 'text-[#1a7f43]' : 'text-[#9a4a1e]'}>
                   {isFreeDelivery
                     ? '🎉 Selamat! Gratis Ongkir Antar Ruangan Aktif'
                     : `Tambah ${3 - totalCartCount} cup lagi untuk GRATIS ongkir ruangan!`}
                 </span>
-                <span className="text-[#a6998b]">{totalCartCount}/3 Cup</span>
+                <span className="text-[#75624f]">{totalCartCount}/3 Cup</span>
               </div>
-              <div className="w-full h-2 rounded-full bg-black/40 overflow-hidden">
+              <div className="w-full h-2 rounded-full bg-[#2a1c12]/10 overflow-hidden">
                 <div
                   className={`h-full transition-all duration-500 ${
                     isFreeDelivery ? 'bg-[#25d366]' : 'bg-[#e8a756]'
@@ -1457,13 +1739,13 @@ export default function App() {
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
               {cart.length === 0 ? (
                 <div className="text-center py-16 space-y-3">
-                  <div className="w-16 h-16 rounded-2xl bg-white/5 text-[#a6998b] flex items-center justify-center mx-auto">
+                  <div className="w-16 h-16 rounded-2xl bg-[#2a1c12]/5 text-[#75624f] flex items-center justify-center mx-auto">
                     <Icon name="bag" className="w-8 h-8 opacity-40" />
                   </div>
-                  <h4 className="text-base font-bold text-white">
+                  <h4 className="text-base font-bold text-[#2a1c12]">
                     Keranjang Pesanan Masih Kosong
                   </h4>
-                  <p className="text-xs text-[#a6998b] max-w-xs mx-auto">
+                  <p className="text-xs text-[#75624f] max-w-xs mx-auto">
                     Pilih minuman atau makanan dari menu untuk memesan bersama rekan satu ruangan kerja Anda.
                   </p>
                   <button
@@ -1478,34 +1760,34 @@ export default function App() {
                   {cart.map((item) => (
                     <div
                       key={item.id}
-                      className="bg-[#1a1613] border border-white/5 rounded-2xl p-4 flex gap-4 items-center justify-between"
+                      className="bg-[#fffaf1] border border-[#2a1c12]/8 rounded-2xl p-4 flex gap-4 items-center justify-between"
                     >
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="w-16 h-16 rounded-xl object-cover shrink-0 border border-white/10"
+                        className="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#2a1c12]/12"
                       />
                       <div className="flex-1 min-w-0">
-                        <h5 className="text-sm font-bold text-white truncate">
+                        <h5 className="text-sm font-bold text-[#2a1c12] truncate">
                           {item.name}
                         </h5>
-                        <p className="text-[11px] text-[#a6998b]">
+                        <p className="text-[11px] text-[#75624f]">
                           {item.sugar} · {item.ice}
                         </p>
-                        <span className="text-xs font-extrabold text-[#e8a756]">
+                        <span className="text-xs font-extrabold text-[#9a4a1e]">
                           Rp {(item.price * item.quantity).toLocaleString('id-ID')}
                         </span>
                       </div>
 
                       {/* Quantity Controls */}
-                      <div className="flex items-center gap-2 bg-[#251f1a] border border-white/10 px-2 py-1 rounded-xl">
+                      <div className="flex items-center gap-2 bg-[#efe4d0] border border-[#2a1c12]/12 px-2 py-1 rounded-xl">
                         <button
                           onClick={() => updateQuantity(item.id, -1)}
-                          className="w-6 h-6 rounded-lg bg-white/5 hover:bg-white/15 text-white flex items-center justify-center transition-colors"
+                          className="w-6 h-6 rounded-lg bg-[#2a1c12]/5 hover:bg-[#2a1c12]/15 text-[#2a1c12] flex items-center justify-center transition-colors"
                         >
                           <Icon name="minus" className="w-3 h-3" />
                         </button>
-                        <span className="text-xs font-bold text-white w-4 text-center">
+                        <span className="text-xs font-bold text-[#2a1c12] w-4 text-center">
                           {item.quantity}
                         </span>
                         <button
@@ -1519,7 +1801,7 @@ export default function App() {
                       {/* Delete */}
                       <button
                         onClick={() => removeItem(item.id)}
-                        className="text-[#8d7e70] hover:text-red-400 p-1 transition-colors"
+                        className="text-[#8c7b69] hover:text-red-400 p-1 transition-colors"
                       >
                         <Icon name="trash" className="w-4 h-4" />
                       </button>
@@ -1530,15 +1812,15 @@ export default function App() {
 
               {/* Delivery Destination Form */}
               {cart.length > 0 && (
-                <div className="mt-6 pt-6 border-t border-white/10 space-y-4">
+                <div className="mt-6 pt-6 border-t border-[#2a1c12]/12 space-y-4">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold text-[#e8a756] uppercase tracking-wider flex items-center gap-1.5">
+                    <h4 className="text-xs font-bold text-[#9a4a1e] uppercase tracking-wider flex items-center gap-1.5">
                       <Icon name="mapPin" className="w-4 h-4" /> Alamat Pengantaran
                     </h4>
                     <button
                       type="button"
                       onClick={() => setIsMapOpen(true)}
-                      className="inline-flex items-center gap-1.5 bg-[#e8a756]/15 hover:bg-[#e8a756]/25 border border-[#e8a756]/40 text-[#e8a756] px-2.5 py-1 rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-[#e8a756]/15 hover:bg-[#e8a756]/25 border border-[#e8a756]/40 text-[#9a4a1e] px-2.5 py-1 rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
                     >
                       <Icon name="mapPin" className="w-3.5 h-3.5" />
                       <span>{selectedPin ? 'Ubah Titik' : '📍 Tandai di Peta'}</span>
@@ -1548,21 +1830,21 @@ export default function App() {
                   <div className="space-y-3">
                     {/* Selected Pin Info Card */}
                     {selectedPin && (
-                      <div className="p-2.5 rounded-xl bg-[#251f1a] border border-[#e8a756]/35 flex items-start justify-between gap-2.5">
+                      <div className="p-2.5 rounded-xl bg-[#efe4d0] border border-[#e8a756]/35 flex items-start justify-between gap-2.5">
                         <div className="flex items-start gap-2 min-w-0">
                           <span className="text-base leading-none mt-0.5">📍</span>
                           <div className="min-w-0">
-                            <span className="text-[10px] text-[#e8a756] uppercase font-bold tracking-wider block">
+                            <span className="text-[10px] text-[#9a4a1e] uppercase font-bold tracking-wider block">
                               Titik Peta Terpilih:
                             </span>
-                            <p className="text-xs font-semibold text-white line-clamp-2 leading-tight mt-0.5">
+                            <p className="text-xs font-semibold text-[#2a1c12] line-clamp-2 leading-tight mt-0.5">
                               {selectedPin.address}
                             </p>
                             <a
                               href={selectedPin.mapsUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-[11px] text-[#e8a756] hover:underline inline-flex items-center gap-1 mt-1 font-mono"
+                              className="text-[11px] text-[#9a4a1e] hover:underline inline-flex items-center gap-1 mt-1 font-mono"
                             >
                               <span>Buka Google Maps</span>
                               <Icon name="externalLink" className="w-2.5 h-2.5" />
@@ -1572,7 +1854,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setIsMapOpen(true)}
-                          className="text-[11px] text-[#e8a756] font-bold underline shrink-0 hover:text-white cursor-pointer pt-0.5"
+                          className="text-[11px] text-[#9a4a1e] font-bold underline shrink-0 hover:text-[#2a1c12] cursor-pointer pt-0.5"
                         >
                           Ubah
                         </button>
@@ -1581,14 +1863,14 @@ export default function App() {
 
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-xs text-[#a6998b] font-medium">
+                        <label className="text-xs text-[#75624f] font-medium">
                           Alamat Lengkap / Patokan Ruangan:
                         </label>
                         {!selectedPin && (
                           <button
                             type="button"
                             onClick={() => setIsMapOpen(true)}
-                            className="text-[11px] text-[#e8a756] hover:underline flex items-center gap-1 cursor-pointer"
+                            className="text-[11px] text-[#9a4a1e] hover:underline flex items-center gap-1 cursor-pointer"
                           >
                             <span>Pilih lewat Peta</span> →
                           </button>
@@ -1599,30 +1881,30 @@ export default function App() {
                         placeholder="Contoh: Jl. Rokan No. 12 / Gedung Lancang Lt. 3, atau klik 'Tandai di Peta'..."
                         value={deliveryAddress}
                         onChange={(e) => setDeliveryAddress(e.target.value)}
-                        className="w-full bg-[#1a1613] border border-white/15 focus:border-[#e8a756] rounded-xl px-3 py-2.5 text-xs text-white placeholder-[#685e54] focus:outline-none resize-none"
+                        className="w-full bg-[#fffaf1] border border-[#2a1c12]/20 focus:border-[#e8a756] rounded-xl px-3 py-2.5 text-xs text-[#2a1c12] placeholder-[#8c7b69] focus:outline-none resize-none"
                       />
                     </div>
 
                     <div className="space-y-3">
                       <div>
-                        <label className="text-xs text-[#a6998b] font-medium block mb-1">
-                          Nama Pemesan: <span className="text-[#e8a756]">*</span>
+                        <label className="text-xs text-[#75624f] font-medium block mb-1">
+                          Nama Pemesan: <span className="text-[#9a4a1e]">*</span>
                         </label>
                         <input
                           type="text"
                           placeholder="Nama lengkap Anda..."
                           value={customerName}
                           onChange={(e) => setCustomerName(e.target.value)}
-                          className="w-full bg-[#1a1613] border border-white/15 focus:border-[#e8a756] rounded-xl px-3 py-2.5 text-xs text-white placeholder-[#685e54] focus:outline-none"
+                          className="w-full bg-[#fffaf1] border border-[#2a1c12]/20 focus:border-[#e8a756] rounded-xl px-3 py-2.5 text-xs text-[#2a1c12] placeholder-[#8c7b69] focus:outline-none"
                         />
                       </div>
 
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <label className="text-xs text-[#a6998b] font-medium">
-                            Nomor WhatsApp Pemesan: <span className="text-[#e8a756]">*</span>
+                          <label className="text-xs text-[#75624f] font-medium">
+                            Nomor WhatsApp Pemesan: <span className="text-[#9a4a1e]">*</span>
                           </label>
-                          <span className="text-[10px] text-[#25d366] font-bold bg-[#25d366]/15 border border-[#25d366]/30 px-1.5 py-0.5 rounded flex items-center gap-1">
+                          <span className="text-[10px] text-[#1a7f43] font-bold bg-[#25d366]/15 border border-[#25d366]/30 px-1.5 py-0.5 rounded flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#25d366] animate-pulse"></span>
                             Konfirmasi Bot WA
                           </span>
@@ -1632,15 +1914,15 @@ export default function App() {
                           placeholder="Contoh: 081234567890 / 628..."
                           value={customerPhone}
                           onChange={(e) => setCustomerPhone(e.target.value)}
-                          className="w-full bg-[#1a1613] border border-white/15 focus:border-[#e8a756] rounded-xl px-3 py-2.5 text-xs text-white placeholder-[#685e54] focus:outline-none font-mono"
+                          className="w-full bg-[#fffaf1] border border-[#2a1c12]/20 focus:border-[#e8a756] rounded-xl px-3 py-2.5 text-xs text-[#2a1c12] placeholder-[#8c7b69] focus:outline-none font-mono"
                         />
-                        <p className="text-[10px] text-[#a6998b] mt-1 leading-relaxed">
+                        <p className="text-[10px] text-[#75624f] mt-1 leading-relaxed">
                           *Nomor kontak pemesan yang tertera pada pesan konfirmasi WhatsApp ke Bot.
                         </p>
                       </div>
 
                       <div>
-                        <label className="text-xs text-[#a6998b] font-medium block mb-1">
+                        <label className="text-xs text-[#75624f] font-medium block mb-1">
                           Catatan Khusus (Opsional):
                         </label>
                         <input
@@ -1648,7 +1930,7 @@ export default function App() {
                           placeholder="Contoh: Titip di resepsionis / minta sedotan..."
                           value={customerNotes}
                           onChange={(e) => setCustomerNotes(e.target.value)}
-                          className="w-full bg-[#1a1613] border border-white/15 focus:border-[#e8a756] rounded-xl px-3 py-2.5 text-xs text-white placeholder-[#685e54] focus:outline-none"
+                          className="w-full bg-[#fffaf1] border border-[#2a1c12]/20 focus:border-[#e8a756] rounded-xl px-3 py-2.5 text-xs text-[#2a1c12] placeholder-[#8c7b69] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -1659,21 +1941,21 @@ export default function App() {
 
             {/* Drawer Footer with WA Action */}
             {cart.length > 0 && (
-              <div className="p-6 border-t border-white/10 bg-[#171412] space-y-4">
+              <div className="p-6 border-t border-[#2a1c12]/12 bg-[#fffaf1] space-y-4">
                 <div className="space-y-1.5 text-xs">
-                  <div className="flex justify-between text-[#a6998b]">
+                  <div className="flex justify-between text-[#75624f]">
                     <span>Subtotal ({totalCartCount} item)</span>
                     <span>Rp {totalCartPrice.toLocaleString('id-ID')}</span>
                   </div>
-                  <div className="flex justify-between text-[#a6998b]">
+                  <div className="flex justify-between text-[#75624f]">
                     <span>Ongkos Kirim Ruangan</span>
-                    <span className={isFreeDelivery ? 'text-[#25d366] font-bold' : ''}>
+                    <span className={isFreeDelivery ? 'text-[#1a7f43] font-bold' : ''}>
                       {isFreeDelivery ? 'GRATIS' : 'Rp 5.000'}
                     </span>
                   </div>
-                  <div className="flex justify-between text-base font-extrabold text-white pt-2 border-t border-white/10">
+                  <div className="flex justify-between text-base font-extrabold text-[#2a1c12] pt-2 border-t border-[#2a1c12]/12">
                     <span>Total Tagihan</span>
-                    <span className="text-[#e8a756]">
+                    <span className="text-[#9a4a1e]">
                       Rp{' '}
                       {(isFreeDelivery
                         ? totalCartPrice
@@ -1692,7 +1974,7 @@ export default function App() {
                   <span>Kirim Konfirmasi Pesanan ke WhatsApp →</span>
                 </button>
 
-                <p className="text-[11px] text-center text-[#a6998b] leading-tight">
+                <p className="text-[11px] text-center text-[#75624f] leading-tight">
                   📲 Pesanan Anda akan dialihkan ke WhatsApp sesuai template dan resmi tercatat setelah chat konfirmasi terkirim ke Bot.
                 </p>
               </div>
