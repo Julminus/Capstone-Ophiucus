@@ -31,12 +31,15 @@ flowchart LR
 - Form pemesan (nama, nomor WhatsApp, alamat, catatan) dengan validasi
 - Penandaan lokasi di peta (Leaflet + OpenStreetMap): geser pin, lokasi GPS, pencarian alamat, tautan Google Maps otomatis
 - Template pesan WhatsApp lengkap dengan ID pesanan `WT-xxxx`
+- **Lacak Pesanan**: pelanggan memasukkan ID pesanan untuk melihat status (Diterima, Diproses, Diantar, Selesai, Dibatalkan) dan status pembayaran, dengan pembaruan otomatis
 
 **Bot & pencatatan (`apps-script/`)**
 - Webhook `doPost` untuk Fonnte (`RevFonnte2.gs`)
 - Ekstraksi nama, nomor, alamat, detail pesanan, total, catatan, dan ID pesanan dari isi pesan
 - Pencatatan ke Google Sheets (8 kolom) dengan nomor WhatsApp disimpan sebagai teks dan status pembayaran awal `🟡 Pending`
 - Balasan konfirmasi pesanan otomatis via Fonnte API, plus sapaan/menu cepat untuk chat yang bukan pesanan
+- Kolom **ID Pesanan**, **Status Pesanan**, dan **Update Terakhir** di Sheets (`Tracking.gs`); setiap admin mengubah Status Pesanan, bot mengirim notifikasi WhatsApp ke pelanggan
+- Pelanggan bisa mengetik `status WT-1234` ke bot untuk cek status lewat chat
 - Menu **📊 Business Intelligence** di Sheets: dasbor KPI, produk terlaris, pelanggan teratas, dan statistik harian per bulan (`Code.gs` + `Dashboard.html`)
 
 ## Tampilan
@@ -58,6 +61,7 @@ Screenshot lain (beranda, peta, tampilan ponsel, sheet, dasbor BI, arsitektur) a
 ├── apps-script/           # Kode Google Apps Script (disalin manual ke editor Apps Script)
 │   ├── RevFonnte2.gs      # Webhook Fonnte: catat pesanan + balas chat
 │   ├── Code.gs            # Menu Business Intelligence & status pembayaran
+│   ├── Tracking.gs        # Tracking pesanan: status, API cek status, notifikasi WhatsApp
 │   └── Dashboard.html     # Tampilan dasbor BI
 ├── docs/screenshots/      # Screenshot website, bot, sheet, dasbor (via Git LFS)
 ├── index.html
@@ -114,6 +118,16 @@ pnpm dev
 
 Server dev berjalan di `http://localhost:8443` (port bisa diganti lewat variabel `PORT`, misalnya `PORT=5173 pnpm dev`).
 
+**Fitur Lacak Pesanan**
+
+Website membaca status pesanan dari Web app Apps Script (langkah B). Buat file `.env` di root proyek (tidak ikut git):
+
+```
+VITE_TRACK_API_URL=https://script.google.com/macros/s/XXXX/exec
+```
+
+Tanpa variabel ini, form Lacak Pesanan tetap tampil tetapi menjawab bahwa layanan belum aktif. Saat deploy ke Vercel/Netlify, isi variabel yang sama di pengaturan environment, lalu build ulang.
+
 **Build produksi**
 
 ```bash
@@ -140,7 +154,7 @@ Hasilnya ada di folder `dist/` dan bisa di-hosting di layanan static hosting man
    Kolom **Status Pembayaran** diisi `🟡 Pending` oleh bot, lalu diperbarui pemilik (Pending / Approved / Rejected).
 
    Script menulis ke sheet yang aktif (`getActiveSheet()`), jadi pastikan sheet pesanan adalah tab pertama.
-2. Di Sheets tersebut buka **Extensions → Apps Script**, lalu buat tiga berkas dan tempel isinya dari folder `apps-script/`: `RevFonnte2.gs`, `Code.gs`, dan `Dashboard.html` (berkas HTML dibuat lewat **+ → HTML** dengan nama `Dashboard`). Pastikan hanya ada **satu** fungsi `doPost` di seluruh proyek.
+2. Di Sheets tersebut buka **Extensions → Apps Script**, lalu buat empat berkas dan tempel isinya dari folder `apps-script/`: `RevFonnte2.gs`, `Code.gs`, `Tracking.gs`, dan `Dashboard.html` (berkas HTML dibuat lewat **+ → HTML** dengan nama `Dashboard`). Pastikan hanya ada **satu** fungsi `doPost` di seluruh proyek.
 3. Simpan token Fonnte di **Project Settings → Script Properties** dengan key `FONNTE_TOKEN`. Kode sudah membacanya lewat:
 
    ```js
@@ -148,11 +162,11 @@ Hasilnya ada di folder `dist/` dan bisa di-hosting di layanan static hosting man
    ```
 
    Jangan menulis token langsung di kode yang di-commit ke repo publik. Sesuaikan juga `BOT_WHATSAPP_NUMBER` dan `WEBSITE_URL` di bagian atas `RevFonnte2.gs`.
-4. Jalankan fungsi `tesKoneksiDanIzin` sekali dari editor dan setujui izin akses yang diminta Google (Sheets dan koneksi internet / `UrlFetchApp`). Jalankan juga `setupPaymentStatus` sekali untuk menyiapkan dropdown kolom Status Pembayaran.
+4. Jalankan fungsi `tesKoneksiDanIzin` sekali dari editor dan setujui izin akses yang diminta Google (Sheets dan koneksi internet / `UrlFetchApp`). Jalankan juga `setupPaymentStatus` sekali untuk menyiapkan dropdown kolom Status Pembayaran, dan `setupOrderTracking` sekali untuk menambah kolom ID Pesanan, Status Pesanan, dan Update Terakhir, memasang dropdown status, serta memasang trigger notifikasi WhatsApp (setujui izin yang diminta).
 5. **Deploy → New deployment → Web app**
    - Execute as: **Me**
    - Who has access: **Anyone** (agar Fonnte bisa memanggil webhook)
-6. Salin **Web app URL** (berakhiran `/exec`). Buka URL itu di browser; jika muncul `Webhook WE'TU Kopi is active!`, deployment berhasil.
+6. Salin **Web app URL** (berakhiran `/exec`). Buka URL itu di browser; jika muncul `Webhook WE'TU Kopi is active!`, deployment berhasil. Uji tracking dengan membuka `URL?action=track&id=WT-1234` (ganti dengan ID pesanan yang ada); hasilnya JSON berisi status. URL yang sama dipakai sebagai `VITE_TRACK_API_URL` di website.
 
 > Setiap kali kode Apps Script diubah, lakukan **Deploy → Manage deployments → Edit → Version: New version** agar URL yang sama memakai kode terbaru.
 
@@ -172,6 +186,7 @@ Tidak perlu instalasi apa pun:
 - Pesanan baru otomatis muncul sebagai baris baru di Google Sheets rekap pesanan.
 - Buka menu **📊 Business Intelligence → Buka Dashboard BI** untuk melihat ringkasan penjualan per bulan.
 - Ubah kolom **Status Pembayaran** menjadi Approved/Rejected setelah memverifikasi pembayaran.
+- Ubah kolom **Status Pesanan** lewat dropdown sesuai progres: Diterima → Diproses → Diantar → Selesai (atau Dibatalkan). Setiap perubahan (selain Diterima) otomatis dikirim ke pelanggan lewat WhatsApp bot dan langsung terlihat di fitur Lacak Pesanan. Jangan mengubah isi kolom **ID Pesanan**.
 - Bagikan akses Sheets hanya ke pengelola yang membutuhkannya, karena berisi nama, nomor, dan alamat pelanggan.
 - Verifikasi pembayaran, rekonsiliasi, dan stok masih dilakukan manual di luar sistem ini.
 
@@ -183,7 +198,7 @@ Hasil pengujian internal pada 27 November 2026 (website commit `ee185f5`, Apps S
 
 - Isi `apps-script/` disalin dari proyek Apps Script "API Wetu Kopi" pada 27 Nov 2026; token Fonnte diganti dengan pembacaan dari Script Properties. Versi lama webhook (`google-apps-script.js`, setara `RevFonnte.gs`) gagal membaca detail pesanan, total, dan ID pesanan; versi `RevFonnte2.gs` sudah memperbaikinya dan terbukti pada uji nyata.
 - Proyek Apps Script punya beberapa deployment aktif dan beberapa berkas lama dengan fungsi `doPost`. Pada uji nyata, kolom Status Pembayaran tetap kosong, jadi kemungkinan webhook Fonnte belum mengarah ke deployment RevFonnte2. Pastikan URL webhook benar, lalu arsipkan deployment lain.
-- Belum ada pencegahan pesanan ganda, dan ID pesanan belum disimpan di sheet Pesanan.
+- Belum ada pencegahan pesanan ganda. ID pesanan kini disimpan di kolom **ID Pesanan**, tetapi formatnya `WT-` + 4 digit terakhir waktu, sehingga bisa kembar dan mudah ditebak. Karena itu API tracking hanya mengembalikan nama depan, isi pesanan, total, dan status; nomor telepon dan alamat tidak pernah dikirim. Pertimbangkan ID yang lebih panjang bila volume pesanan bertambah.
 - Balasan otomatis bot mengarahkan ke `wetu-kopi.vercel.app`, tetapi alamat itu menampilkan 404 saat diperiksa.
 - Sheet uji coba memakai 8 kolom (A–H, dengan **Status Pembayaran** di kolom H), ditambah sheet **Pembayaran** dan **Inventory** yang masih diisi manual.
 - Pilihan gula/es muncul untuk produk seharga ≥ Rp20.000, termasuk French Butter Croissant. Sebaiknya ditentukan berdasarkan kategori.

@@ -4,9 +4,9 @@
 
 :root {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  color: #faf5ee;
-  background-color: #0c0a09;
-  color-scheme: dark;
+  color: #2a1c12;
+  background-color: #f6efe3;
+  color-scheme: light;
 
   /* Custom Color Tokens */
   --bg-primary: #0c0a09;
@@ -37,13 +37,24 @@
     margin: 0;
     min-width: 320px;
     min-height: 100vh;
-    background: var(--bg-primary);
-    color: var(--cream);
+    background: #f6efe3;
+    color: #2a1c12;
     overflow-x: hidden;
   }
   button, input, select, textarea {
     font-family: inherit;
   }
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Animations */
@@ -146,11 +157,11 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f0d0b;
+  background: #f6efe3;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2b241e;
+  background: #d8c9b0;
   border-radius: 4px;
 }
 

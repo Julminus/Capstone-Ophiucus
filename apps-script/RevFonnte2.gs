@@ -45,6 +45,14 @@ function sendFonnte(target, message) {
 }
 
 function doGet(e) {
+  // Tracking pesanan untuk website: ?action=track&id=WT-1234
+  if (e && e.parameter && e.parameter.action === "track") {
+    try {
+      return jsonOutput_(trackOrder_(e.parameter.id));
+    } catch (err) {
+      return jsonOutput_({ ok: false, error: "server_error" });
+    }
+  }
   return ContentService.createTextOutput("Webhook WE'TU Kopi is active!").setMimeType(ContentService.MimeType.TEXT);
 }
 
@@ -163,6 +171,9 @@ function doPost(e) {
       phoneCell.setNumberFormat("@");
       phoneCell.setValue("'" + customerPhoneString);
 
+      // Simpan ID Pesanan & status awal "Diterima" untuk fitur tracking
+      recordOrderTracking_(sheet, lastRow, orderId);
+
       // Balas nota pesanan resmi ke pelanggan
       var cleanOrderId = orderId.replace(/^#+/, '');
       var cleanTotalPrice = totalPrice.replace(/[*_`]/g, '').trim();
@@ -199,8 +210,13 @@ function doPost(e) {
     var m = message.toLowerCase().trim();
     var botReply = "";
 
+    // 0. Cek status pesanan: "status WT-1234"
+    var trackMatch = m.match(/\bwt-?(\d{3,8})\b/);
+    if (trackMatch) {
+      botReply = buildTrackReply_("WT-" + trackMatch[1]);
+    }
     // 1. Ingin Pesan / Minta Menu / Beli / Minta Link Website
-    if (/(pesan|order|beli|menu|katalog|link|web|website|kopi|mau pesan|mau order|daftar menu)/i.test(m)) {
+    else if (/(pesan|order|beli|menu|katalog|link|web|website|kopi|mau pesan|mau order|daftar menu)/i.test(m)) {
       botReply = 
         "☕ *HALO DARI WE'TU KOPI!* 👋🏻🤎\n\n" +
         "Mau pesan kopi favoritmu atau lihat pilihan menu kami?\n\n" +
@@ -225,7 +241,9 @@ function doPost(e) {
         "👉 " + WEBSITE_URL + "\n\n" +
         "2️⃣ *Info Lokasi & Jam Operasional:*\n" +
         "Balas ketik: *Lokasi*\n\n" +
-        "3️⃣ *Bicara dengan Admin:*\n" +
+        "3️⃣ *Cek Status Pesanan:*\n" +
+        "Balas ketik: *status WT-1234* (sesuai ID pesananmu)\n\n" +
+        "4️⃣ *Bicara dengan Admin:*\n" +
         "Balas ketik: *Admin*\n\n" +
         "_Brewed with passion, served with love._ ☕✨";
     }
